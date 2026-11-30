@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Involved | GreenFutures</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav aria-label="Main navigation">
+        <div class="logo">GreenFutures</div>
+        <ul class="desktop-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
+            <li><a href="latest-news.html">Latest News</a></li>
+            <li><a href="index.html#policy-advocacy">Policy Advocacy</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+                
+        <li><a href="login.html">Log In</a></li>
+</ul>
+<a class="account-icon" href="account.html" aria-label="Account" title="Account">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="8" r="3.5"></circle>
+        <path d="M4.8 20c.8-3.5 3.2-5.4 7.2-5.4s6.4 1.9 7.2 5.4"></path>
+    </svg>
+</a>
+<details class="mobile-nav">
+            <summary>Menu</summary>
+            <ul class="mobile-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="get-involved.html">Get Involved</a></li>
+                <li><a href="latest-news.html">Latest News</a></li>
+                <li><a href="index.html#policy-advocacy">Policy Advocacy</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                    
+        <li><a href="login.html">Log In</a></li>
+</ul>
+        </details>
+    </nav>
+
+    <main>
+        <section class="involved-intro">
+            <p class="involved-eyebrow">Take action with GreenFutures</p>
+            <h1>Get Involved</h1>
+            <p>Support renewable energy in a way that works for you. Every contribution and volunteer effort helps move communities toward a cleaner future.</p>
+            <a class="join-button" href="#donation-options">Explore ways to help</a>
+        </section>
+
+        <section class="donation-section" id="donation-options">
+            <h2>Donation Options</h2>
+            <p class="section-intro">Choose a sample contribution to support clean energy education and community projects.</p>
+
+            <div class="donation-options">
+                <article class="donation-card">
+                    <p class="donation-type">One-time gift</p>
+                    <p class="donation-amount">$10</p>
+                    <p>Help share renewable energy information with more people.</p>
+                </article>
+
+                <article class="donation-card donation-card-featured">
+                    <p class="donation-type">Monthly support</p>
+                    <p class="donation-amount">$25</p>
+                    <p>Provide steady support for community education and outreach.</p>
+                </article>
+
+                <article class="donation-card">
+                    <p class="donation-type">One-time gift</p>
+                    <p class="donation-amount">$50</p>
+                    <p>Contribute toward local projects that promote clean energy.</p>
+                </article>
+            </div>
+
+            <p class="donation-note">These are sample donation options. Online payment will be added later.</p>
+        </section>
+
+        <section class="volunteer-section" id="volunteer">
+            <h2>Volunteer With Us</h2>
+            <p class="section-intro">Tell us how you would like to help.</p>
+
+            <form class="volunteer-form" id="volunteer-form">
+                <label for="volunteer-name">Full name</label>
+                <input id="volunteer-name" name="name" type="text" required>
+
+                <label for="volunteer-email">Email</label>
+                <input id="volunteer-email" name="email" type="email" required>
+
+                <label for="volunteer-interest">Area of interest</label>
+                <select id="volunteer-interest" name="interest" required>
+                    <option value="">Choose an area</option>
+                    <option value="events">Community events</option>
+                    <option value="education">Education and outreach</option>
+                    <option value="research">Renewable energy research</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="volunteer-availability">Availability</label>
+                <select id="volunteer-availability" name="availability" required>
+                    <option value="">Choose your availability</option>
+                    <option value="weekdays">Weekdays</option>
+                    <option value="weekends">Weekends</option>
+                    <option value="flexible">Flexible</option>
+                </select>
+
+                <label for="volunteer-message">Anything else you’d like us to know?</label>
+                <textarea id="volunteer-message" name="message" rows="4"></textarea>
+
+                <button type="submit">Send volunteer interest</button>
+                <p class="form-feedback" id="volunteer-feedback" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-name">GreenFutures</p>
+        <p>Working together for a cleaner, greener future.</p>
+        <p class="copyright">&copy; 2026 GreenFutures</p>
+    </footer>
+
+    <script>
+        const volunteerForm = document.getElementById("volunteer-form");
+        const volunteerFeedback = document.getElementById("volunteer-feedback");
+
+        volunteerForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            volunteerFeedback.textContent =
+                "Thanks for your interest! This front-end demo does not send or save your details yet.";
+        });
+    </script>
+</body>
+</html>

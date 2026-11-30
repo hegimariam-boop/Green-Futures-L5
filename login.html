@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | GreenFutures</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav aria-label="Main navigation">
+        <div class="logo">GreenFutures</div>
+        <ul class="desktop-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
+            <li><a href="latest-news.html">Latest News</a></li>
+            <li><a href="index.html#policy-advocacy">Policy Advocacy</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            
+                <li><a href="login.html">Log In</a></li>
+</ul>
+<a class="account-icon" href="account.html" aria-label="Account" title="Account">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="8" r="3.5"></circle>
+        <path d="M4.8 20c.8-3.5 3.2-5.4 7.2-5.4s6.4 1.9 7.2 5.4"></path>
+    </svg>
+</a>
+<details class="mobile-nav">
+            <summary>Menu</summary>
+            <ul class="mobile-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="get-involved.html">Get Involved</a></li>
+                <li><a href="latest-news.html">Latest News</a></li>
+                <li><a href="index.html#policy-advocacy">Policy Advocacy</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                
+                    <li><a href="login.html">Log In</a></li>
+</ul>
+        </details>
+    </nav>
+
+    <main>
+        <section class="login-section">
+            <h1>Welcome Back</h1>
+            <p>Log in to your GreenFutures account.</p>
+
+            <form class="contact-form login-form" id="login-form">
+                <label for="login-identifier">Email or GreenFutures ID</label>
+                <input
+                    id="login-identifier"
+                    name="identifier"
+                    type="text"
+                    autocomplete="username"
+                    required>
+
+                <label for="login-password">Password</label>
+                <input
+                    id="login-password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required>
+
+                <label class="remember-row" for="remember-login">
+                    <input id="remember-login" name="remember" type="checkbox">
+                    Remember me on this device
+                </label>
+
+                <button type="submit">Log In</button>
+                <p id="login-feedback" class="login-feedback" aria-live="polite"></p>
+            </form>
+
+            <p class="login-signup">New to GreenFutures? Visit the <a href="index.html">home page</a> and choose Join Us.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-name">GreenFutures</p>
+        <p>Working together for a cleaner, greener future.</p>
+        <p class="copyright">&copy; 2026 GreenFutures</p>
+    </footer>
+
+    <script>
+        const loginForm = document.getElementById("login-form");
+        const loginFeedback = document.getElementById("login-feedback");
+
+        loginForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            loginFeedback.textContent =
+                "The login page is ready, but account sign-in is not connected yet. Your details were not sent or saved.";
+            loginForm.reset();
+        });
+    </script>
+</body>
+</html>

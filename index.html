@@ -11,19 +11,40 @@
 <body>
 
     <!-- Navigation Bar -->
-    <nav>
-        <div class="logo">GreenFutures</div>
-
-        <ul>
+    <nav aria-label="Main navigation">
+    <div class="logo">GreenFutures</div>
+    <ul class="desktop-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+        <li><a href="latest-news.html">Latest News</a></li>
+        <li><a href="#policy-advocacy">Policy Advocacy</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="#contact">Contact</a></li>
+            
+        <li><a href="login.html">Log In</a></li>
+</ul>
+<a class="account-icon" href="account.html" aria-label="Account" title="Account">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="8" r="3.5"></circle>
+        <path d="M4.8 20c.8-3.5 3.2-5.4 7.2-5.4s6.4 1.9 7.2 5.4"></path>
+    </svg>
+</a>
+<details class="mobile-nav">
+        <summary>Menu</summary>
+        <ul class="mobile-nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="#get-involved">Get Involved</a></li>
-            <li><a href="#latest-news">Latest News</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
+            <li><a href="latest-news.html">Latest News</a></li>
             <li><a href="#policy-advocacy">Policy Advocacy</a></li>
-            <li><a href="#resources">Resources</a></li>
+            <li><a href="resources.html">Resources</a></li>
             <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+                
+        <li><a href="login.html">Log In</a></li>
+</ul>
+    </details>
+</nav>
 
     <!-- Hero Section -->
 <section class="hero">
@@ -64,28 +85,70 @@
     </form>
 </dialog>
 
-<section class="projects-section">
-    <h2>Renewable Energy Projects</h2>
-    <p>See how communities are building a cleaner future.</p>
+<section class="projects-section" aria-labelledby="projects-title">
+    <div class="projects-heading">
+        <p class="projects-eyebrow">Featured projects</p>
+        <h2 id="projects-title">Clean energy in action</h2>
+        <p>Explore practical ways communities can take part in the renewable energy transition.</p>
+    </div>
 
-    <div class="project-track">
-        <article class="project-card">
-            <img src="images/project-solar.jpg" alt="A community solar project">
-            <h3>Community Solar</h3>
-            <p>Solar panels are helping local communities produce clean electricity.</p>
-        </article>
+    <div class="project-carousel">
+        <div class="project-track"
+             id="project-track"
+             role="region"
+             aria-roledescription="carousel"
+             aria-label="Featured renewable energy projects"
+             tabindex="0">
+            <article class="project-card" aria-roledescription="slide" aria-label="1 of 3">
+                <div class="project-visual">
+                    <img src="images/solar-rooftops.jpg" alt="Solar panels installed on a home rooftop">
+                    <span class="project-number">01 / 03</span>
+                </div>
+                <div class="project-content">
+                    <p class="project-category">COMMUNITY SOLAR</p>
+                    <h3>Solar power, shared locally</h3>
+                    <p>Community solar projects can help more households benefit from clean electricity, even when rooftop panels are not an option.</p>
+                </div>
+            </article>
 
-        <article class="project-card">
-            <img src="images/project-wind.jpg" alt="A wind energy project">
-            <h3>Wind for the Future</h3>
-            <p>Wind turbines are bringing renewable power to more homes.</p>
-        </article>
+            <article class="project-card" aria-roledescription="slide" aria-label="2 of 3">
+                <div class="project-visual">
+                    <img src="images/wind-farm.jpg" alt="Wind turbines across open fields">
+                    <span class="project-number">02 / 03</span>
+                </div>
+                <div class="project-content">
+                    <p class="project-category">WIND ENERGY</p>
+                    <h3>Turning wind into power</h3>
+                    <p>Wind projects use a natural resource to generate electricity and can be part of a community’s wider clean energy plan.</p>
+                </div>
+            </article>
 
-        <article class="project-card">
-            <img src="images/project-community.jpg" alt="People working on a renewable energy project">
-            <h3>Local Energy Action</h3>
-            <p>People are working together to make clean energy more accessible.</p>
-        </article>
+            <article class="project-card" aria-roledescription="slide" aria-label="3 of 3">
+                <div class="project-visual">
+                    <img src="images/community-project.jpg" alt="A community team planning a project together">
+                    <span class="project-number">03 / 03</span>
+                </div>
+                <div class="project-content">
+                    <p class="project-category">COMMUNITY ACTION</p>
+                    <h3>People powering change</h3>
+                    <p>Local groups can bring people together to learn about renewable energy and support practical clean energy projects.</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="project-carousel-footer">
+            <div class="project-dots" role="group" aria-label="Choose a featured project">
+                <button type="button" class="project-dot" aria-label="Show project 1" aria-current="true"></button>
+                <button type="button" class="project-dot" aria-label="Show project 2" aria-current="false"></button>
+                <button type="button" class="project-dot" aria-label="Show project 3" aria-current="false"></button>
+            </div>
+
+            <div class="project-controls">
+                <span id="project-count" aria-live="polite">01 / 03</span>
+                <button type="button" class="project-arrow" id="project-previous" aria-label="Previous project">&#8249;</button>
+                <button type="button" class="project-arrow" id="project-next" aria-label="Next project">&#8250;</button>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -99,19 +162,19 @@
     </p>
     <div class="energy-types">
     <article class="energy-card">
-        <img src="images/Solar.jpg" alt="Solar panels in sunlight">
+        <img src="images/solar.jpg" alt="Solar panels in sunlight">
         <h3>Solar</h3>
         <p>Solar panels turn sunlight into electricity.</p>
     </article>
 
     <article class="energy-card">
-        <img src="images/Wind.jpg" alt="Wind turbines generating electricity">
+        <img src="images/wind.jpg" alt="Wind turbines generating electricity">
         <h3>Wind</h3>
         <p>Wind turbines use moving air to generate electricity.</p>
     </article>
 
     <article class="energy-card">
-        <img src="images/Hydro.jpg" alt="Water flowing through a hydropower station">
+        <img src="images/hydro.jpg" alt="Water flowing through a hydropower station">
         <h3>Hydropower</h3>
         <p>Hydropower uses flowing water to produce electricity.</p>
     </article>
@@ -128,32 +191,31 @@
         volunteer in your community, or support projects that make a difference.
     </p>
 
-    <a href="#" class="join-button">Get Involved</a>
+    <a href="get-involved.html" class="join-button">Get Involved</a>
 </section>
 
 
 <section class="latest-news" id="latest-news">
     <h2>Latest News</h2>
+    <p class="news-intro">Recent renewable energy updates from the U.S. Energy Information Administration.</p>
 
     <div class="news-cards">
         <article class="news-card">
-            <img src="images/solar-rooftops.jpg" alt="Solar panels on rooftops">
-            <h3>Solar power for a brighter future</h3>
-            <p>Discover how solar energy can help communities use cleaner power.</p>
+            <p class="news-date"><time datetime="2026-10-30">October 30, 2026</time> · EIA</p>
+            <h3>Solar projects are increasingly paired with batteries</h3>
+            <p>EIA reports that more new utility-scale solar capacity is being built alongside battery storage.</p>
+            <a class="news-link" href="https://www.eia.gov/todayinenergy/detail.php?id=68384">Read the article</a>
         </article>
 
         <article class="news-card">
-            <img src="images/wind-farm.jpg" alt="A wind farm">
-            <h3>Wind energy is growing</h3>
-            <p>New wind projects are helping provide renewable electricity.</p>
-        </article>
-
-        <article class="news-card">
-            <img src="images/community-project.jpg" alt="People working on a community energy project">
-            <h3>Making use of moving water</h3>
-            <p>Learn how hydropower can contribute to a mix of clean energy.</p>
+            <p class="news-date"><time datetime="2026-10-16">October 16, 2026</time> · EIA</p>
+            <h3>Small-scale solar generation has grown</h3>
+            <p>EIA looks at how rooftop solar generation in the United States changed over the last decade.</p>
+            <a class="news-link" href="https://www.eia.gov/Todayinenergy/detail.php?id=68324">Read the article</a>
         </article>
     </div>
+
+    <p class="all-news-wrap"><a class="all-news-link" href="latest-news.html">View all latest news</a></p>
 </section>
 
 <section class="policy-advocacy" id="policy-advocacy">
@@ -167,27 +229,29 @@
 
 <section class="resources-section" id="resources">
     <h2>Educational Resources</h2>
-    <p>Explore different ways to learn about renewable energy.</p>
+    <p>Guides, infographics, and videos to help you learn about renewable energy.</p>
 
     <div class="resource-cards">
         <article class="resource-card">
             <h3>Renewable Energy Guide</h3>
-            <p>A beginner-friendly introduction to solar, wind, and hydropower.</p>
-            <span>Guide</span>
+            <p>A downloadable guide to electricity from renewable sources.</p>
+            <a class="resource-link" href="resources.html#downloadable">View the guide</a>
         </article>
 
         <article class="resource-card">
             <h3>Clean Energy Infographic</h3>
-            <p>A visual overview of how renewable energy supports a cleaner future.</p>
-            <span>Infographic</span>
+            <p>A visual introduction to renewable energy around the world.</p>
+            <a class="resource-link" href="resources.html#infographic">View the infographic</a>
         </article>
 
         <article class="resource-card">
-            <h3>How Wind Power Works</h3>
-            <p>A short video explaining how wind turbines generate electricity.</p>
-            <span>Video</span>
+            <h3>Wind Turbines 101</h3>
+            <p>Watch an explanation of how wind turbines generate electricity.</p>
+            <a class="resource-link" href="resources.html#videos">Watch the video</a>
         </article>
     </div>
+
+    <p class="all-news-wrap"><a class="all-news-link" href="resources.html">Browse all resources</a></p>
 </section>
 
 <section class="contact-section" id="contact">
@@ -266,5 +330,55 @@
     });
 </script>
 
+<script>
+    const projectTrack = document.getElementById("project-track");
+    const projectSlides = Array.from(projectTrack.querySelectorAll(".project-card"));
+    const projectDots = Array.from(document.querySelectorAll(".project-dot"));
+    const projectCount = document.getElementById("project-count");
+    const projectPrevious = document.getElementById("project-previous");
+    const projectNext = document.getElementById("project-next");
+    let activeProject = 0;
+
+    function updateProjectControls() {
+        projectDots.forEach((dot, index) => {
+            dot.setAttribute("aria-current", index === activeProject ? "true" : "false");
+        });
+        projectCount.textContent =
+            String(activeProject + 1).padStart(2, "0") + " / " +
+            String(projectSlides.length).padStart(2, "0");
+    }
+
+    function showProject(index) {
+        activeProject = (index + projectSlides.length) % projectSlides.length;
+        projectTrack.scrollTo({
+            left: activeProject * projectTrack.clientWidth,
+            behavior: "smooth"
+        });
+        updateProjectControls();
+    }
+
+    projectPrevious.addEventListener("click", () => showProject(activeProject - 1));
+    projectNext.addEventListener("click", () => showProject(activeProject + 1));
+
+    projectDots.forEach((dot, index) => {
+        dot.addEventListener("click", () => showProject(index));
+    });
+
+    projectTrack.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+            showProject(activeProject - 1);
+        } else if (event.key === "ArrowRight") {
+            showProject(activeProject + 1);
+        }
+    });
+
+    projectTrack.addEventListener("scroll", () => {
+        const newIndex = Math.round(projectTrack.scrollLeft / projectTrack.clientWidth);
+        if (newIndex !== activeProject && newIndex >= 0 && newIndex < projectSlides.length) {
+            activeProject = newIndex;
+            updateProjectControls();
+        }
+    });
+</script>
 </body>
 </html>

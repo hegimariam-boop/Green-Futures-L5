@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account | GreenFutures</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav aria-label="Main navigation">
+        <div class="logo">GreenFutures</div>
+        <ul class="desktop-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
+            <li><a href="latest-news.html">Latest News</a></li>
+            <li><a href="index.html#policy-advocacy">Policy Advocacy</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="login.html">Log In</a></li>
+</ul>
+        <a class="account-icon" href="account.html" aria-label="Account" title="Account" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="8" r="3.5"></circle>
+                <path d="M4.8 20c.8-3.5 3.2-5.4 7.2-5.4s6.4 1.9 7.2 5.4"></path>
+            </svg>
+        </a>
+        <details class="mobile-nav">
+            <summary>Menu</summary>
+            <ul class="mobile-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="get-involved.html">Get Involved</a></li>
+                <li><a href="latest-news.html">Latest News</a></li>
+                <li><a href="index.html#policy-advocacy">Policy Advocacy</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="login.html">Log In</a></li>
+</ul>
+        </details>
+    </nav>
+
+    <main>
+        <section class="account-section">
+            <header class="account-heading">
+                <p class="account-eyebrow">Your GreenFutures profile</p>
+                <h1>Account Information</h1>
+                <p>Edit the contact details connected to your account.</p>
+            </header>
+
+            <p class="account-id-note">Your GreenFutures ID is assigned when your account is created.</p>
+
+            <form class="contact-form account-form" id="account-form">
+                <label for="account-first-name">First name</label>
+                <input id="account-first-name" name="first_name" type="text" autocomplete="given-name" required>
+
+                <label for="account-last-name">Last name</label>
+                <input id="account-last-name" name="last_name" type="text" autocomplete="family-name" required>
+
+                <label for="account-email">Email address</label>
+                <input id="account-email" name="email" type="email" autocomplete="email" required>
+
+                <label for="account-phone">Phone number <span>(optional)</span></label>
+                <input id="account-phone" name="phone" type="tel" autocomplete="tel">
+
+                <button type="submit">Save changes</button>
+                <p id="account-feedback" class="account-feedback" aria-live="polite"></p>
+            </form>
+
+            <p class="account-login-link">Need to sign in? <a href="login.html">Go to Log In</a></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-name">GreenFutures</p>
+        <p>Working together for a cleaner, greener future.</p>
+        <p class="copyright">&copy; 2026 GreenFutures</p>
+    </footer>
+
+    <script>
+        const accountForm = document.getElementById("account-form");
+        const accountFeedback = document.getElementById("account-feedback");
+
+        accountForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            accountFeedback.textContent =
+                "This profile form is ready, but changes are not saved until account storage is connected.";
+        });
+    </script>
+</body>
+</html>
