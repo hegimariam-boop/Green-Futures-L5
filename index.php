@@ -220,11 +220,9 @@
 
 <section class="policy-advocacy" id="policy-advocacy">
     <h2>Policy Advocacy</h2>
-    <p>
-        We support policies that make clean energy more accessible and help
-        communities move away from fossil fuels. You can help by learning about
-        local energy decisions and sharing why renewable energy matters.
-    </p>
+    <h3>Support solar panels on local schools.</h3>
+    <p>GreenFutures wants local schools to have access to rooftop solar so they can use more clean energy and reduce their electricity costs. We’re encouraging school leaders and community members to explore practical solar projects and share their support.</p>
+    <a class="join-button policy-campaign-button" href="get-involved.html#volunteer">Volunteer for this campaign</a>
 </section>
 
 <section class="resources-section" id="resources">
@@ -268,7 +266,7 @@
         <label for="contact-message">Message</label>
         <textarea id="contact-message" name="message" rows="5" required></textarea>
 
-        <button type="button">Send Message</button>
+        <button type="submit">Send Message</button>
     </form>
 </section>
 
@@ -277,9 +275,9 @@
     <p>Working together for a cleaner, greener future.</p>
 
     <div class="footer-links">
-        <a href="#">Privacy</a>
-        <a href="#">Copyright</a>
-        <a href="#">Cookies</a>
+        <a href="politics.html#privacy">Privacy</a>
+        <a href="politics.html#copyright">Copyright</a>
+        <a href="politics.html#cookies">Cookies</a>
     </div>
 
     <div class="social-links">

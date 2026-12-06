@@ -67,6 +67,19 @@
                 <p id="account-feedback" class="account-feedback" aria-live="polite"></p>
             </form>
 
+            <section class="account-panel" aria-labelledby="donation-history-heading">
+                <h2 id="donation-history-heading">Donation History</h2>
+                <p class="donation-history-empty">You haven’t made any donations yet.</p>
+                <p class="account-panel-note">Your donations will appear here when account records are connected.</p>
+            </section>
+
+            <section class="account-panel delete-account-panel" aria-labelledby="delete-account-heading">
+                <h2 id="delete-account-heading">Delete Account</h2>
+                <p>Deleting your account will permanently remove its profile and donation records.</p>
+                <button class="delete-account-button" id="delete-account-button" type="button">Delete account</button>
+                <p class="delete-account-feedback" id="delete-account-feedback" aria-live="polite"></p>
+            </section>
+
             <p class="account-login-link">Need to sign in? <a href="login.html">Go to Log In</a></p>
         </section>
     </main>
@@ -74,6 +87,11 @@
     <footer class="site-footer">
         <p class="footer-name">GreenFutures</p>
         <p>Working together for a cleaner, greener future.</p>
+    <div class="footer-links">
+        <a href="politics.html#privacy">Privacy</a>
+        <a href="politics.html#copyright">Copyright</a>
+        <a href="politics.html#cookies">Cookies</a>
+    </div>
         <p class="copyright">&copy; 2026 GreenFutures</p>
     </footer>
 
@@ -85,6 +103,18 @@
             event.preventDefault();
             accountFeedback.textContent =
                 "This profile form is ready, but changes are not saved until account storage is connected.";
+        });
+        const deleteAccountButton = document.getElementById("delete-account-button");
+        const deleteAccountFeedback = document.getElementById("delete-account-feedback");
+
+        deleteAccountButton.addEventListener("click", () => {
+            const confirmed = window.confirm(
+                "Are you sure you want to request account deletion? This demo is not connected to a database, so it cannot delete your account yet."
+            );
+
+            deleteAccountFeedback.textContent = confirmed
+                ? "Account deletion is not connected yet, so your account has not been deleted."
+                : "Account deletion cancelled.";
         });
     </script>
 </body>
