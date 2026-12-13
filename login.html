@@ -47,11 +47,11 @@
             <h1>Welcome Back</h1>
             <p>Log in to your GreenFutures account.</p>
 
-            <form class="contact-form login-form" id="login-form">
-                <label for="login-identifier">Email or GreenFutures ID</label>
+            <form class="contact-form login-form" id="login-form" action="login.php" method="post">
+                <label for="login-identifier">Email</label>
                 <input
                     id="login-identifier"
-                    name="identifier"
+                    name="email"
                     type="text"
                     autocomplete="username"
                     required>
@@ -88,16 +88,5 @@
         <p class="copyright">&copy; 2026 GreenFutures</p>
     </footer>
 
-    <script>
-        const loginForm = document.getElementById("login-form");
-        const loginFeedback = document.getElementById("login-feedback");
-
-        loginForm.addEventListener("submit", (event) => {
-            event.preventDefault();
-            loginFeedback.textContent =
-                "The login page is ready, but account sign-in is not connected yet. Your details were not sent or saved.";
-            loginForm.reset();
-        });
-    </script>
 </body>
 </html>

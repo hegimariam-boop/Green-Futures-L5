@@ -67,7 +67,7 @@
 <dialog id="signup-dialog">
     <h2>Join GreenFutures</h2>
 
-    <form>
+    <form action="register.php" method="post">
         <label for="signup-first-name">First name</label>
         <input id="signup-first-name" name="first_name" type="text" required>
 
@@ -318,12 +318,6 @@
     });
 
     closeSignupButton.addEventListener("click", () => {
-        signupDialog.close();
-    });
-
-    signupForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        alert("Thanks for joining GreenFutures!");
         signupDialog.close();
     });
 </script>
