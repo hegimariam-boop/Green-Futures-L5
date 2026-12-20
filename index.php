@@ -24,7 +24,7 @@
             
         <li><a href="login.html">Log In</a></li>
 </ul>
-<a class="account-icon" href="account.html" aria-label="Account" title="Account">
+<a class="account-icon" href="account.php" aria-label="Account" title="Account">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <circle cx="12" cy="8" r="3.5"></circle>
         <path d="M4.8 20c.8-3.5 3.2-5.4 7.2-5.4s6.4 1.9 7.2 5.4"></path>

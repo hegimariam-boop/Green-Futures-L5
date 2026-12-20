@@ -1,3 +1,65 @@
+<?php
+
+session_start();
+
+header('Cache-Control: no-store');
+
+// Protect the account page
+if (!isset($_SESSION['visitor_id'])) {
+
+    header('Location: login.html');
+    exit;
+
+}
+
+try {
+
+    // Connect to the database
+    require __DIR__ . '/db.php';
+
+    // Retrieve the logged-in visitor
+    $statement = $db->prepare(
+        'SELECT first_name, last_name, email
+         FROM visitors
+         WHERE id = :id'
+    );
+
+    $statement->execute([
+        'id' => $_SESSION['visitor_id']
+    ]);
+
+    $visitor = $statement->fetch(PDO::FETCH_ASSOC);
+
+} catch (PDOException $error) {
+
+    error_log($error->getMessage());
+
+    http_response_code(500);
+
+    exit('Unable to load your account. Please try again.');
+}
+
+// Check whether the account still exists
+if (!$visitor) {
+
+    $_SESSION = [];
+
+    session_destroy();
+
+    header('Location: login.html');
+    exit;
+
+}
+
+// Display information safely
+function escapeHtml(string $value): string {
+
+    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +72,7 @@
     <nav aria-label="Main navigation">
         <div class="logo">GreenFutures</div>
         <ul class="desktop-nav">
-            <li><a href="index.html">Home</a></li>
+            <li><a href="index.php">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="get-involved.html">Get Involved</a></li>
             <li><a href="latest-news.html">Latest News</a></li>
@@ -19,7 +81,7 @@
             <li><a href="index.html#contact">Contact</a></li>
                 <li><a href="login.html">Log In</a></li>
 </ul>
-        <a class="account-icon" href="account.html" aria-label="Account" title="Account" aria-current="page">
+        <a class="account-icon" href="account.php" aria-label="Account" title="Account" aria-current="page">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <circle cx="12" cy="8" r="3.5"></circle>
                 <path d="M4.8 20c.8-3.5 3.2-5.4 7.2-5.4s6.4 1.9 7.2 5.4"></path>
@@ -44,7 +106,7 @@
         <section class="account-section">
             <header class="account-heading">
                 <p class="account-eyebrow">Your GreenFutures profile</p>
-                <h1>Account Information</h1>
+                <h1>Welcome, <?= escapeHtml($visitor['first_name']) ?>!</h1>
                 <p>Edit the contact details connected to your account.</p>
             </header>
 
@@ -52,16 +114,13 @@
 
             <form class="contact-form account-form" id="account-form">
                 <label for="account-first-name">First name</label>
-                <input id="account-first-name" name="first_name" type="text" autocomplete="given-name" required>
+                <input id="account-first-name" name="first_name" type="text" autocomplete="given-name" required value="<?= escapeHtml($visitor['first_name']) ?>">
 
                 <label for="account-last-name">Last name</label>
-                <input id="account-last-name" name="last_name" type="text" autocomplete="family-name" required>
+                <input id="account-last-name" name="last_name" type="text" autocomplete="family-name" required value="<?= escapeHtml($visitor['last_name']) ?>">
 
                 <label for="account-email">Email address</label>
-                <input id="account-email" name="email" type="email" autocomplete="email" required>
-
-                <label for="account-phone">Phone number <span>(optional)</span></label>
-                <input id="account-phone" name="phone" type="tel" autocomplete="tel">
+                <input id="account-email" name="email" type="email" autocomplete="email" required value="<?= escapeHtml($visitor['email']) ?>">
 
                 <button type="submit">Save changes</button>
                 <p id="account-feedback" class="account-feedback" aria-live="polite"></p>
