@@ -19,10 +19,10 @@ try {
 
     // Retrieve the logged-in visitor
     $statement = $db->prepare(
-        'SELECT first_name, last_name, email
-         FROM visitors
-         WHERE id = :id'
-    );
+    'SELECT visitor_number, first_name, last_name, email
+     FROM visitors
+     WHERE id = :id'
+);
 
     $statement->execute([
         'id' => $_SESSION['visitor_id']
@@ -133,7 +133,13 @@ function escapeHtml(string $value): string {
                 <p>Edit the contact details connected to your account.</p>
             </header>
 
-            <p class="account-id-note">Your GreenFutures ID is assigned when your account is created.</p>
+            <p class="visitor-number">
+
+    <strong>Visitor ID:</strong>
+
+    <?= escapeHtml($visitor['visitor_number'] ?? 'Pending') ?>
+
+</p>
 
             <form class="contact-form account-form" id="account-form">
                 <label for="account-first-name">First name</label>

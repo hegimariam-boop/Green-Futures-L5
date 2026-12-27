@@ -16,6 +16,7 @@ try {
     $db->exec("
         CREATE TABLE IF NOT EXISTS visitors (
             id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            visitor_number CHAR(8) NULL UNIQUE,
             first_name VARCHAR(100) NOT NULL,
             last_name VARCHAR(100) NOT NULL,
             email VARCHAR(254) NOT NULL UNIQUE,
