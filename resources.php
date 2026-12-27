@@ -1,3 +1,10 @@
+<?php
+
+session_start();
+
+$loggedIn = isset($_SESSION['visitor_id']);
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,39 +15,60 @@
 </head>
 <body>
     <nav aria-label="Main navigation">
-        <div class="logo">GreenFutures</div>
-        <ul class="desktop-nav">
-            <li><a href="index.php">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="get-involved.html">Get Involved</a></li>
-            <li><a href="latest-news.html">Latest News</a></li>
-            <li><a href="index.html#policy-advocacy">Policy Advocacy</a></li>
-            <li><a href="resources.html">Resources</a></li>
-            <li><a href="index.html#contact">Contact</a></li>
-                
-        <li><a href="login.html">Log In</a></li>
+    <div class="logo">GreenFutures</div>
+    <ul class="desktop-nav">
+        <li><a href="index.php">Home</a></li>
+        <li><a href="about.php">About</a></li>
+        <li><a href="get-involved.php">Get Involved</a></li>
+        <li><a href="latest-news.php">Latest News</a></li>
+        <li><a href="#policy-advocacy">Policy Advocacy</a></li>
+        <li><a href="resources.php">Resources</a></li>
+        <li><a href="#contact">Contact</a></li>
+            
+        <?php if ($loggedIn): ?>
+
+    <li>
+        <a href="account.php">My Account</a>
+    </li>
+
+<?php else: ?>
+
+    <li>
+        <a href="login.html">Log In</a>
+    </li>
+
+<?php endif; ?>
+
 </ul>
-<a class="account-icon" href="account.php" aria-label="Account" title="Account">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="8" r="3.5"></circle>
-        <path d="M4.8 20c.8-3.5 3.2-5.4 7.2-5.4s6.4 1.9 7.2 5.4"></path>
-    </svg>
-</a>
+
 <details class="mobile-nav">
-            <summary>Menu</summary>
-            <ul class="mobile-nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="get-involved.html">Get Involved</a></li>
-                <li><a href="latest-news.html">Latest News</a></li>
-                <li><a href="index.html#policy-advocacy">Policy Advocacy</a></li>
-                <li><a href="resources.html">Resources</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
-                    
-        <li><a href="login.html">Log In</a></li>
+        <summary>Menu</summary>
+        <ul class="mobile-nav-links">
+            <li><a href="index.php">Home</a></li>
+            <li><a href="about.php">About</a></li>
+            <li><a href="get-involved.php">Get Involved</a></li>
+            <li><a href="latest-news.php">Latest News</a></li>
+            <li><a href="#policy-advocacy">Policy Advocacy</a></li>
+            <li><a href="resources.php">Resources</a></li>
+            <li><a href="#contact">Contact</a></li>
+                
+        <?php if ($loggedIn): ?>
+
+    <li>
+        <a href="account.php">My Account</a>
+    </li>
+
+<?php else: ?>
+
+    <li>
+        <a href="login.html">Log In</a>
+    </li>
+
+<?php endif; ?>
+
 </ul>
-        </details>
-    </nav>
+    </details>
+</nav>
 
     <main class="resources-page">
         <header class="resources-page-intro">

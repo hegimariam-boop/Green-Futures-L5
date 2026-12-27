@@ -1,3 +1,10 @@
+<?php
+
+session_start();
+
+$loggedIn = isset($_SESSION['visitor_id']);
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,33 +22,54 @@
     <div class="logo">GreenFutures</div>
     <ul class="desktop-nav">
         <li><a href="index.php">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="get-involved.html">Get Involved</a></li>
-        <li><a href="latest-news.html">Latest News</a></li>
+        <li><a href="about.php">About</a></li>
+        <li><a href="get-involved.php">Get Involved</a></li>
+        <li><a href="latest-news.php">Latest News</a></li>
         <li><a href="#policy-advocacy">Policy Advocacy</a></li>
-        <li><a href="resources.html">Resources</a></li>
+        <li><a href="resources.php">Resources</a></li>
         <li><a href="#contact">Contact</a></li>
             
-        <li><a href="login.html">Log In</a></li>
+        <?php if ($loggedIn): ?>
+
+    <li>
+        <a href="account.php">My Account</a>
+    </li>
+
+<?php else: ?>
+
+    <li>
+        <a href="login.html">Log In</a>
+    </li>
+
+<?php endif; ?>
+
 </ul>
-<a class="account-icon" href="account.php" aria-label="Account" title="Account">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="8" r="3.5"></circle>
-        <path d="M4.8 20c.8-3.5 3.2-5.4 7.2-5.4s6.4 1.9 7.2 5.4"></path>
-    </svg>
-</a>
+
 <details class="mobile-nav">
         <summary>Menu</summary>
         <ul class="mobile-nav-links">
             <li><a href="index.php">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="get-involved.html">Get Involved</a></li>
-            <li><a href="latest-news.html">Latest News</a></li>
+            <li><a href="about.php">About</a></li>
+            <li><a href="get-involved.php">Get Involved</a></li>
+            <li><a href="latest-news.php">Latest News</a></li>
             <li><a href="#policy-advocacy">Policy Advocacy</a></li>
-            <li><a href="resources.html">Resources</a></li>
+            <li><a href="resources.php">Resources</a></li>
             <li><a href="#contact">Contact</a></li>
                 
-        <li><a href="login.html">Log In</a></li>
+        <?php if ($loggedIn): ?>
+
+    <li>
+        <a href="account.php">My Account</a>
+    </li>
+
+<?php else: ?>
+
+    <li>
+        <a href="login.html">Log In</a>
+    </li>
+
+<?php endif; ?>
+
 </ul>
     </details>
 </nav>
@@ -54,9 +82,22 @@
             Discover renewable energy solutions and join us in creating
             a cleaner, healthier and more sustainable future.
         </p>
-        <button type="button" class="join-button" id="open-signup">
-            Join Us
-        </button>
+        <?php if (!$loggedIn): ?>
+
+    <button
+        type="button"
+        class="join-button"
+        id="open-signup">
+        Join Us
+    </button>
+
+<?php else: ?>
+
+    <a href="account.php" class="join-button">
+        View My Account
+    </a>
+
+<?php endif; ?>
     </div>
 
     <div class="hero-image">
@@ -191,7 +232,7 @@
         volunteer in your community, or support projects that make a difference.
     </p>
 
-    <a href="get-involved.html" class="join-button">Get Involved</a>
+    <a href="get-involved.php" class="join-button">Get Involved</a>
 </section>
 
 
@@ -215,14 +256,14 @@
         </article>
     </div>
 
-    <p class="all-news-wrap"><a class="all-news-link" href="latest-news.html">View all latest news</a></p>
+    <p class="all-news-wrap"><a class="all-news-link" href="latest-news.php">View all latest news</a></p>
 </section>
 
 <section class="policy-advocacy" id="policy-advocacy">
     <h2>Policy Advocacy</h2>
     <h3>Support solar panels on local schools.</h3>
     <p>GreenFutures wants local schools to have access to rooftop solar so they can use more clean energy and reduce their electricity costs. We’re encouraging school leaders and community members to explore practical solar projects and share their support.</p>
-    <a class="join-button policy-campaign-button" href="get-involved.html#volunteer">Volunteer for this campaign</a>
+    <a class="join-button policy-campaign-button" href="get-involved.php#volunteer">Volunteer for this campaign</a>
 </section>
 
 <section class="resources-section" id="resources">
@@ -233,23 +274,23 @@
         <article class="resource-card">
             <h3>Renewable Energy Guide</h3>
             <p>A downloadable guide to electricity from renewable sources.</p>
-            <a class="resource-link" href="resources.html#downloadable">View the guide</a>
+            <a class="resource-link" href="resources.php#downloadable">View the guide</a>
         </article>
 
         <article class="resource-card">
             <h3>Clean Energy Infographic</h3>
             <p>A visual introduction to renewable energy around the world.</p>
-            <a class="resource-link" href="resources.html#infographic">View the infographic</a>
+            <a class="resource-link" href="resources.php#infographic">View the infographic</a>
         </article>
 
         <article class="resource-card">
             <h3>Wind Turbines 101</h3>
             <p>Watch an explanation of how wind turbines generate electricity.</p>
-            <a class="resource-link" href="resources.html#videos">Watch the video</a>
+            <a class="resource-link" href="resources.php#videos">Watch the video</a>
         </article>
     </div>
 
-    <p class="all-news-wrap"><a class="all-news-link" href="resources.html">Browse all resources</a></p>
+    <p class="all-news-wrap"><a class="all-news-link" href="resources.php">Browse all resources</a></p>
 </section>
 
 <section class="contact-section" id="contact">
@@ -313,9 +354,11 @@
     const closeSignupButton = document.getElementById("close-signup");
     const signupForm = signupDialog.querySelector("form");
 
+    if (openSignupButton) {
     openSignupButton.addEventListener("click", () => {
         signupDialog.showModal();
     });
+}
 
     closeSignupButton.addEventListener("click", () => {
         signupDialog.close();
