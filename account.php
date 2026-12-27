@@ -12,6 +12,11 @@ if (!isset($_SESSION['visitor_id'])) {
 
 }
 
+$_SESSION['update_token'] ??= bin2hex(random_bytes(32));
+$message = $_SESSION['account_message'] ?? '';
+
+unset($_SESSION['account_message']);
+
 try {
 
     // Connect to the database
@@ -141,7 +146,17 @@ function escapeHtml(string $value): string {
 
 </p>
 
-            <form class="contact-form account-form" id="account-form">
+            <form
+    class="contact-form account-form"
+    id="account-form"
+    action="update_account.php"
+    method="post">
+
+    <input
+    type="hidden"
+    name="update_token"
+    value="<?= $_SESSION['update_token'] ?>"
+>
                 <label for="account-first-name">First name</label>
                 <input id="account-first-name" name="first_name" type="text" autocomplete="given-name" required value="<?= escapeHtml($visitor['first_name']) ?>">
 
@@ -152,7 +167,15 @@ function escapeHtml(string $value): string {
                 <input id="account-email" name="email" type="email" autocomplete="email" required value="<?= escapeHtml($visitor['email']) ?>">
 
                 <button type="submit">Save changes</button>
-                <p id="account-feedback" class="account-feedback" aria-live="polite"></p>
+                <?php if ($message !== ''): ?>
+
+    <p class="update-message" role="status">
+
+        <?= escapeHtml($message) ?>
+
+    </p>
+
+<?php endif; ?>
             </form>
 
             <section class="account-panel" aria-labelledby="donation-history-heading">
@@ -196,14 +219,6 @@ function escapeHtml(string $value): string {
     </footer>
 
     <script>
-        const accountForm = document.getElementById("account-form");
-        const accountFeedback = document.getElementById("account-feedback");
-
-        accountForm.addEventListener("submit", (event) => {
-            event.preventDefault();
-            accountFeedback.textContent =
-                "This profile form is ready, but changes are not saved until account storage is connected.";
-        });
         const deleteAccountButton = document.getElementById("delete-account-button");
         const deleteAccountFeedback = document.getElementById("delete-account-feedback");
 
