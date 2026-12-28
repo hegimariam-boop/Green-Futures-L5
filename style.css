@@ -1656,3 +1656,90 @@ form[data-donation] button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/* Donation history */
+
+.donation-history {
+    background-color: #ffffff;
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 12px;
+    border: 1px solid #dce8df;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.donation-history h2 {
+    color: #185c37;
+    margin-bottom: 15px;
+}
+
+.donation-history p {
+    color: #444444;
+    margin-bottom: 15px;
+}
+
+.donation-history a {
+    display: inline-block;
+    background-color: #185c37;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-bottom: 15px;
+}
+
+.donation-history a:hover,
+.donation-history a:focus-visible {
+    background-color: #103f26;
+}
+
+.history-scroll {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.donation-history table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: collapse;
+}
+
+.donation-history th {
+    background-color: #185c37;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.donation-history td {
+    padding: 14px;
+    border-bottom: 1px solid #dddddd;
+    color: #333333;
+}
+
+.donation-history tbody tr:nth-child(even) {
+    background-color: #f1f8f3;
+}
+
+.donation-history tbody tr:hover {
+    background-color: #e3f2e7;
+}
+
+/* Mobile screens */
+
+@media screen and (max-width: 600px) {
+
+    .donation-history {
+        padding: 15px;
+    }
+
+    .donation-history th,
+    .donation-history td {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+}

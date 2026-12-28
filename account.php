@@ -57,6 +57,48 @@ if (!$visitor) {
 
 }
 
+// Check the selected sorting order
+$oldestFirst = ($_GET['sort'] ?? '') === 'oldest';
+
+// Prepare donation variables
+$historyError = false;
+$donations = [];
+
+try {
+
+    // Retrieve donations belonging to the logged-in visitor
+    $sql = 'SELECT amount,
+                   currency,
+                   donation_type,
+                   donation_date,
+                   status
+            FROM donations
+            WHERE visitor_id = :visitor';
+
+    // Arrange donations by date
+    $sql .= $oldestFirst
+        ? ' ORDER BY donation_date ASC, id ASC'
+        : ' ORDER BY donation_date DESC, id DESC';
+
+    // Prepare the SQL query
+    $history = $db->prepare($sql);
+
+    // Use the logged-in visitor's ID
+    $history->execute([
+        'visitor' => $_SESSION['visitor_id']
+    ]);
+
+    // Retrieve all matching donations
+    $donations = $history->fetchAll(PDO::FETCH_ASSOC);
+
+} catch (PDOException $error) {
+
+    error_log($error->getMessage());
+
+    $historyError = true;
+
+}
+
 // Display information safely
 function escapeHtml(string $value): string {
 
@@ -178,13 +220,110 @@ function escapeHtml(string $value): string {
 
 <?php endif; ?>
             </form>
+            <section class="donation-history"
+         id="history"
+         aria-labelledby="history-title">
 
-            <section class="account-panel" aria-labelledby="donation-history-heading">
-                <h2 id="donation-history-heading">Donation History</h2>
-                <p class="donation-history-empty">You haven’t made any donations yet.</p>
-                <p class="account-panel-note">Your donations will appear here when account records are connected.</p>
-            </section>
+    <h2 id="history-title">Donation History</h2>
 
+    <?php if ($historyError): ?>
+
+        <p role="alert">
+            Unable to load donations.
+            Please try again later.
+        </p>
+
+    <?php elseif (!$donations): ?>
+
+        <p>You haven't made any donations yet.</p>
+
+    <?php else: ?>
+
+        <p>
+            Donations recorded:
+            <?= count($donations) ?>
+        </p>
+
+        <a href="account.php?sort=<?= $oldestFirst
+            ? 'newest' : 'oldest' ?>#history">
+
+            <?= $oldestFirst
+                ? 'Show newest first'
+                : 'Show oldest first' ?>
+
+        </a>
+
+        <div class="history-scroll"
+             tabindex="0"
+             role="region"
+             aria-label="My donations">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th scope="col">Date</th>
+                        <th scope="col">Amount</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <?php foreach ($donations as $row): ?>
+
+                        <tr>
+
+                            <td>
+                                <?= escapeHtml(
+                                    $row['donation_date']
+                                ) ?>
+                            </td>
+
+                            <td>
+                                <?= number_format(
+                                    (float) $row['amount'], 2
+                                ) ?>
+
+                                <?= escapeHtml(
+                                    $row['currency']
+                                ) ?>
+                            </td>
+
+                            <td>
+                                <?= escapeHtml(
+                                    ucfirst(
+                                        str_replace(
+                                            '_',
+                                            ' ',
+                                            $row['donation_type']
+                                        )
+                                    )
+                                ) ?>
+                            </td>
+
+                            <td>
+                                <?= escapeHtml(
+                                    ucfirst($row['status'])
+                                ) ?>
+                            </td>
+
+                        </tr>
+
+                    <?php endforeach; ?>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    <?php endif; ?>
+
+</section>
             
             <section class="delete-section">
 
