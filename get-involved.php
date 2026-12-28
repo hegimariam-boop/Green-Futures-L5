@@ -4,6 +4,15 @@ session_start();
 
 $loggedIn = isset($_SESSION['visitor_id']);
 
+if ($loggedIn) {
+
+    $_SESSION['donation_token'] ??=
+        bin2hex(random_bytes(32));
+
+    $requestId = bin2hex(random_bytes(16));
+
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -82,36 +91,127 @@ $loggedIn = isset($_SESSION['visitor_id']);
             <h2>Donation Options</h2>
             <p class="section-intro">Choose a sample contribution to support clean energy education and community projects.</p>
 
-            <form class="donation-form" id="donation-form">
-                <fieldset>
-                    <legend>Choose a donation amount</legend>
-                    <div class="donation-options">
-                        <label class="donation-card">
-                            <input type="radio" name="donation-amount" value="10" required>
-                            <span class="donation-type">One-time gift</span>
-                            <span class="donation-amount">$10</span>
-                            <span class="donation-description">Help share renewable energy information with more people.</span>
-                        </label>
+            <?php if ($loggedIn): ?>
 
-                        <label class="donation-card donation-card-featured">
-                            <input type="radio" name="donation-amount" value="25">
-                            <span class="donation-type">Monthly support</span>
-                            <span class="donation-amount">$25</span>
-                            <span class="donation-description">Provide steady support for community education and outreach.</span>
-                        </label>
+    <form
+        class="donation-form"
+        id="donation-form"
+        action="donate.php"
+        method="post"
+        data-donation
+    >
 
-                        <label class="donation-card">
-                            <input type="radio" name="donation-amount" value="50">
-                            <span class="donation-type">One-time gift</span>
-                            <span class="donation-amount">$50</span>
-                            <span class="donation-description">Contribute toward local projects that promote clean energy.</span>
-                        </label>
-                    </div>
-                </fieldset>
+        <input
+            type="hidden"
+            name="donation_token"
+            value="<?= $_SESSION['donation_token'] ?>"
+        >
 
-                <button class="donation-button" type="submit">Donate</button>
-                <p class="form-feedback" id="donation-feedback" aria-live="polite"></p>
-            </form>
+        <input
+            type="hidden"
+            name="request_id"
+            value="<?= $requestId ?>"
+        >
+
+        <fieldset>
+
+            <legend>Choose a donation amount</legend>
+
+            <div class="donation-options">
+
+                <label class="donation-card">
+
+                    <input
+                        type="radio"
+                        name="donation_amount"
+                        value="10"
+                        required
+                    >
+
+                    <span class="donation-type">
+                        One-time gift
+                    </span>
+
+                    <span class="donation-amount">
+                        $10
+                    </span>
+
+                    <span class="donation-description">
+                        Help share renewable energy information
+                        with more people.
+                    </span>
+
+                </label>
+
+                <label class="donation-card donation-card-featured">
+
+                    <input
+                        type="radio"
+                        name="donation_amount"
+                        value="25"
+                    >
+
+                    <span class="donation-type">
+                        Monthly support
+                    </span>
+
+                    <span class="donation-amount">
+                        $25
+                    </span>
+
+                    <span class="donation-description">
+                        Support community education and outreach.
+                    </span>
+
+                </label>
+
+                <label class="donation-card">
+
+                    <input
+                        type="radio"
+                        name="donation_amount"
+                        value="50"
+                    >
+
+                    <span class="donation-type">
+                        One-time gift
+                    </span>
+
+                    <span class="donation-amount">
+                        $50
+                    </span>
+
+                    <span class="donation-description">
+                        Support local clean energy projects.
+                    </span>
+
+                </label>
+
+            </div>
+
+        </fieldset>
+
+        <button class="donation-button" type="submit">
+            Donate
+        </button>
+
+        <p
+            class="form-feedback"
+            id="donation-feedback"
+            aria-live="polite"
+        ></p>
+
+    </form>
+
+<?php else: ?>
+
+    <p>Please log in to make a donation.</p>
+
+    <a href="login.html" class="join-button">
+        Log In
+    </a>
+
+<?php endif; ?>
 
             <p class="donation-note">This is a sample form. It does not process payments.</p>
         </section>
@@ -173,15 +273,7 @@ $loggedIn = isset($_SESSION['visitor_id']);
             volunteerFeedback.textContent =
                 "Thanks for your interest! This front-end demo does not send or save your details yet.";
         });
-
-        const donationForm = document.getElementById("donation-form");
-        const donationFeedback = document.getElementById("donation-feedback");
-
-        donationForm.addEventListener("submit", (event) => {
-            event.preventDefault();
-            const selectedAmount = donationForm.querySelector('input[name="donation-amount"]:checked').value;
-            donationFeedback.textContent = `You selected $${selectedAmount}. Payment is not connected in this demo yet.`;
-        });
     </script>
+    <script src="donation.js"></script>
 </body>
 </html>
