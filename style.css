@@ -1548,3 +1548,89 @@ nav ul.mobile-nav-links a:focus-visible {
     font-weight: 500;
     text-align: center;
 }
+
+/* Delete Account Section */
+
+.delete-section {
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 25px;
+    background-color: #fff5f5;
+    border: 1px solid #e5bcbc;
+    border-radius: 12px;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.delete-section h2 {
+    color: #a32222;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.delete-warning {
+    color: #713535;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.delete-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.delete-section label {
+    font-weight: 600;
+}
+
+.delete-section input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.delete-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+}
+
+.delete-confirmation input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.delete-btn {
+    background-color: #b32626;
+    color: white;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.delete-btn:hover {
+    background-color: #821b1b;
+}
+
+.delete-btn:focus-visible {
+    outline: 3px solid #333;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .delete-section {
+        margin: 25px 15px;
+        padding: 20px;
+    }
+}

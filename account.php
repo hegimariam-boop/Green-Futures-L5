@@ -13,6 +13,7 @@ if (!isset($_SESSION['visitor_id'])) {
 }
 
 $_SESSION['update_token'] ??= bin2hex(random_bytes(32));
+$_SESSION['delete_token'] ??= bin2hex(random_bytes(32));
 $message = $_SESSION['account_message'] ?? '';
 
 unset($_SESSION['account_message']);
@@ -184,12 +185,58 @@ function escapeHtml(string $value): string {
                 <p class="account-panel-note">Your donations will appear here when account records are connected.</p>
             </section>
 
-            <section class="account-panel delete-account-panel" aria-labelledby="delete-account-heading">
-                <h2 id="delete-account-heading">Delete Account</h2>
-                <p>Deleting your account will permanently remove its profile and donation records.</p>
-                <button class="delete-account-button" id="delete-account-button" type="button">Delete account</button>
-                <p class="delete-account-feedback" id="delete-account-feedback" aria-live="polite"></p>
-            </section>
+            
+            <section class="delete-section">
+
+    <h2>Delete Account</h2>
+
+    <p class="delete-warning">
+        Deleting your account will permanently remove
+        your profile information. This action cannot be undone.
+    </p>
+
+    <form action="delete_account.php" method="post">
+
+        <input
+            type="hidden"
+            name="delete_token"
+            value="<?= $_SESSION['delete_token'] ?>"
+        >
+
+        <label for="current-password">
+            Enter your current password
+        </label>
+
+        <input
+            type="password"
+            id="current-password"
+            name="current_password"
+            autocomplete="current-password"
+            required
+        >
+
+        <label class="delete-confirmation">
+
+            <input
+                type="checkbox"
+                name="confirm_delete"
+                value="yes"
+                required
+            >
+
+            I confirm that I want to permanently
+            delete my account.
+
+        </label>
+
+        <button type="submit" class="delete-btn">
+            Delete My Account
+        </button>
+
+    </form>
+
+</section>
+
 
             <form action="logout.php" method="post">
 
@@ -218,19 +265,5 @@ function escapeHtml(string $value): string {
         <p class="copyright">&copy; 2026 GreenFutures</p>
     </footer>
 
-    <script>
-        const deleteAccountButton = document.getElementById("delete-account-button");
-        const deleteAccountFeedback = document.getElementById("delete-account-feedback");
-
-        deleteAccountButton.addEventListener("click", () => {
-            const confirmed = window.confirm(
-                "Are you sure you want to request account deletion? This demo is not connected to a database, so it cannot delete your account yet."
-            );
-
-            deleteAccountFeedback.textContent = confirmed
-                ? "Account deletion is not connected yet, so your account has not been deleted."
-                : "Account deletion cancelled.";
-        });
-    </script>
 </body>
 </html>
